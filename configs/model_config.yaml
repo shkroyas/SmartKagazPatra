@@ -1,0 +1,52 @@
+# Model Configuration
+model:
+  name: "SegmentationFreeDAN_Nepali"
+  
+  encoder:
+    backbone: "convnext_tiny"
+    pretrained: true
+    output_channels: 512
+    freeze_backbone: false
+  
+  positional_encoding:
+    type: "learnable_2d"
+    embedding_dim: 512
+    max_height: 64
+    max_width: 256
+  
+  decoder:
+    hidden_dim: 512
+    num_layers: 6
+    num_heads: 8
+    ff_dim: 2048
+    dropout: 0.1
+    max_seq_length: 512
+  
+  head:
+    vocab_size: 256  # Will be updated automatically
+    use_unicode_safe: true
+
+# Data Configuration
+data:
+  image_height: 64
+  max_image_width: 1024  # Reduced for memory efficiency
+  mean: [0.485, 0.456, 0.406]
+  std: [0.229, 0.224, 0.225]
+  
+# Training Configuration  
+training:
+  batch_size: 4  # Start with small batch size
+  val_batch_size: 2
+  num_workers: 4
+  learning_rate: 1e-4
+  weight_decay: 0.01
+  num_epochs: 50
+  warmup_epochs: 3
+  gradient_clip: 1.0
+  mixed_precision: true
+  
+# Inference Configuration
+inference:
+  beam_size: 5
+  max_seq_length: 256
+  temperature: 1.0

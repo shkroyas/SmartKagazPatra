@@ -1,0 +1,49 @@
+# Data configuration for Nepali Handwritten OCR Dataset
+data:
+  name: "handwritten_nepali_two_line"
+  
+  # Image preprocessing
+  image_height: 64
+  max_image_width: 2048
+  min_image_width: 256
+  
+  # Color normalization
+  mean: [0.485, 0.456, 0.406]
+  std: [0.229, 0.224, 0.225]
+  
+  # Text processing
+  max_sequence_length: 1024
+  min_sequence_length: 10
+  
+  # Special tokens
+  special_tokens:
+    sos: "<SOS>"
+    eos: "<EOS>"
+    pad: "<PAD>"
+    new_line: "<NL>"
+    new_paragraph: "<NP>"
+  
+  # Unicode handling
+  normalization_form: "NFC"
+  replace_unknown_char: true
+  unknown_char_replacement: " "
+  
+  # Dataset splits
+  train_ratio: 0.8
+  val_ratio: 0.1
+  test_ratio: 0.1
+  
+  # Curriculum learning settings
+  curriculum:
+    enabled: true
+    initial_max_seq_len: 100
+    increase_frequency: 5  # epochs
+    increase_amount: 50    # characters
+  
+  # Augmentation probabilities
+  augmentation:
+    rotation_prob: 0.5
+    elastic_prob: 0.3
+    brightness_prob: 0.5
+    noise_prob: 0.3
+    iso_noise_prob: 0.3
